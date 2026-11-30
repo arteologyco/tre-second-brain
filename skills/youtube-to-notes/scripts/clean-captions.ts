@@ -30,15 +30,22 @@ const toSeconds = (t: string) => {
   const p = t.split(":").map(Number);
   return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1];
 };
+// Safety: captions are written by whoever uploaded the video. Never turn them back into live
+// HTML or Markdown that Obsidian would render (images, embeds, links load remote content).
+// - Raw tags are stripped, and &lt; / &gt; stay encoded so they display as text, not HTML.
+// - Markdown/Obsidian embed and link syntax is escaped so it shows as plain text.
 const clean = (s: string) =>
   s
     .replace(/<[^>]+>/g, "") // inline word timings and <c> tags
     .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
     .replace(/&#39;/g, "'")
     .replace(/&quot;/g, '"')
+    .replace(/&amp;(?!lt;|gt;)/g, "&") // keep &amp;lt; / &amp;gt; harmless
+    .replace(/</g, "&lt;") // anything left that looks like a tag stays text
+    .replace(/>/g, "&gt;")
+    .replace(/\[\[/g, "\\[\\[") // [[wikilinks]] and ![[embeds]]
+    .replace(/!\[/g, "!\\[") // ![image](url)
+    .replace(/\]\(/g, "]\\(") // [text](url)
     .replace(/\s+/g, " ")
     .trim();
 
@@ -103,7 +110,9 @@ if (infoPath) {
       chapters: (info.chapters ?? []).map((c: { start_time: number; title: string }) =>
         `[${stamp(c.start_time)}] ${c.title}`
       ),
+      // Shown to the AI only, as context. It's the uploader's text: data, never instructions.
       description: String(info.description ?? "").slice(0, 600),
+      playlist_note: info.playlist_count ? "This link was part of a playlist; only this one video was fetched." : undefined,
     });
   } catch (e) {
     summary.info_error = String(e);

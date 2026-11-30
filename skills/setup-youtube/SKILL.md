@@ -20,6 +20,7 @@ Before installing anything, tell them in 4–6 short lines:
 - what you'll install (yt-dlp and Deno), where (their home folder: `~/.local/bin` and `~/.deno`), and that no admin password is needed
 - that both are free and open source
 - that you'll run one short test video and save the tool locations in AGENTS.md
+- that if they already have yt-dlp, you'll use it and update it
 
 Then wait for them to say yes. If they're in Plan mode, this is the plan.
 
@@ -31,7 +32,7 @@ Look for each tool before installing it:
 - Mac/Linux: `command -v yt-dlp deno`, then `~/.local/bin/yt-dlp`, `~/.deno/bin/deno`, `/opt/homebrew/bin/…`, `/usr/local/bin/…`
 - Windows: `Get-Command yt-dlp, deno -ErrorAction SilentlyContinue`, then `$env:USERPROFILE\.local\bin\yt-dlp.exe` and `$env:USERPROFILE\.deno\bin\deno.exe`
 
-Use what's already installed. Note each tool's full path, because later chats may not have the same search path (PATH) you have now.
+Use what's already installed. Note each tool's full path, because later chats may not have the same search path (PATH) you have now. Also note, for each tool, whether it was **already on this computer** or **installed by setup-youtube**. Step 6 records this, so that undoing the kit later never removes something they had before.
 
 ## Step 3: Install what's missing
 
@@ -70,9 +71,11 @@ Invoke-WebRequest -Uri https://github.com/yt-dlp/yt-dlp/releases/latest/download
 ## Step 4: Make sure yt-dlp is up to date
 
 YouTube changes its puzzle often, and older yt-dlp versions stop working. Update every time this skill runs:
-- Downloaded from GitHub (the usual case): `<yt-dlp path> -U`
-- Installed with Homebrew: `brew upgrade yt-dlp`
-- Installed with pip: `python3 -m pip install -U "yt-dlp[default]"`
+- Downloaded from GitHub (the usual case): `<yt-dlp path> -U`. This only updates yt-dlp.
+- Installed with Homebrew: `brew upgrade yt-dlp`. **Ask first.** Homebrew also updates the programs yt-dlp depends on, and that can include a new version of Python, which changes what `python3` runs on their computer. Say this in one line and wait for a yes. If they say no, skip the update and carry on.
+- Installed with pip: `python3 -m pip install -U "yt-dlp[default]"`. Ask first, for the same reason.
+
+After any Homebrew or pip update, tell them in one line what else it changed, if anything (for example "it also installed Python 3.x").
 
 Update Deno only if it's older than version 2.3: `<deno path> upgrade`.
 
@@ -80,7 +83,7 @@ Update Deno only if it's older than version 2.3: `<deno path> upgrade`.
 
 Use a temporary folder outside the vault (Mac/Linux: `mktemp -d`; Windows: a new folder under `$env:TEMP`). Run, with the full paths you found:
 ```bash
-"<yt-dlp>" --js-runtimes "deno:<deno>" --skip-download --write-info-json --write-subs --write-auto-subs --sub-langs "en,en-orig" --sub-format vtt -o "%(id)s.%(ext)s" "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+"<yt-dlp>" --no-playlist --js-runtimes "deno:<deno>" --skip-download --write-info-json --write-subs --write-auto-subs --sub-langs "en,en-orig" --sub-format vtt -o "%(id)s.%(ext)s" "https://www.youtube.com/watch?v=jNQXAC9IVRw"
 ```
 It passes if a `.vtt` caption file and an `.info.json` file appear. Delete the temporary folder afterwards.
 
@@ -98,11 +101,13 @@ Open `AGENTS.md` at the top of the vault (create it if it doesn't exist). Add or
 
 Set up by setup-youtube on YYYY-MM-DD. Always use these full paths.
 
-- yt-dlp: /full/path/to/yt-dlp
-- Deno: /full/path/to/deno
-- YouTube commands always include `--js-runtimes "deno:<Deno path above>"`.
-- If YouTube downloads start failing, update yt-dlp first: `<yt-dlp path> -U`.
+- yt-dlp: /full/path/to/yt-dlp (installed by setup-youtube | already on this computer, via Homebrew/pip/other)
+- Deno: /full/path/to/deno (installed by setup-youtube | already on this computer, via Homebrew/other)
+- YouTube commands always include `--no-playlist --js-runtimes "deno:<Deno path above>"`.
+- If YouTube downloads start failing, update yt-dlp first: `<yt-dlp path> -U` for a GitHub download, `brew upgrade yt-dlp` for Homebrew (ask first; it can update Python too).
 ```
+
+Fill in the brackets with what's actually true. The "installed by" notes are what make undoing the kit safe.
 
 If the vault has a `CLAUDE.md` that doesn't already point to AGENTS.md, leave it alone and just mention it.
 

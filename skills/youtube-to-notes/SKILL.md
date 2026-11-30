@@ -20,27 +20,27 @@ Read the `## Tools` section of `AGENTS.md` at the top of the vault. It has the f
 
 ## Step 2: Check it's not already saved
 
-Get the video ID from the link (the `v=` part, or the part after `youtu.be/` or `/shorts/`). Search the vault for that ID. If a note already has it, tell them where it is and ask if they want a fresh one.
+Get the video ID from the link (the `v=` part, or the part after `youtu.be/` or `/shorts/`). If the link has `list=` in it, it came from a playlist: only that one video is saved. Say so, and ask them to send the others one at a time if they want them. Search the vault for that ID. If a note already has it, tell them where it is and ask if they want a fresh one.
 
 ## Step 3a: Download the captions
 
-Work in a temporary folder **outside the vault** (Mac/Linux: `mktemp -d`; Windows: a new folder under `$env:TEMP`). Run, with the full paths from AGENTS.md:
+Work in a temporary folder **outside the vault** (Mac/Linux: `mktemp -d`; Windows: a new folder under `$env:TEMP`), and run both commands **from inside that folder**. Use the full paths from AGENTS.md. `--no-playlist` matters: without it, a link copied from a playlist would download the whole playlist.
 
 ```bash
-"<yt-dlp>" --js-runtimes "deno:<deno>" --skip-download --write-info-json --write-subs --write-auto-subs --sub-langs "en,en-orig" --sub-format vtt -o "%(id)s.%(ext)s" "<link>"
+"<yt-dlp>" --no-playlist --js-runtimes "deno:<deno>" --skip-download --write-info-json --write-subs --write-auto-subs --sub-langs "en,en-orig" --sub-format vtt -o "%(id)s.%(ext)s" "<link>"
 ```
 
-Then clean the captions with the script that comes with this skill (`scripts/clean-captions.ts`, in the same folder as this SKILL.md):
+Then clean the captions with the script that comes with this skill (`scripts/clean-captions.ts`, in the same folder as this SKILL.md). The permissions only let it read and write inside the temporary folder:
 
 ```bash
-"<deno>" run --allow-read --allow-write "<this skill's folder>/scripts/clean-captions.ts" "<id>.en.vtt" "<id>.info.json" --out transcript.txt
+"<deno>" run --allow-read=. --allow-write=. "<this skill's folder>/scripts/clean-captions.ts" "<id>.en.vtt" "<id>.info.json" --out transcript.txt
 ```
 
 - Use `<id>.en.vtt` if it exists, otherwise `<id>.en-orig.vtt`, otherwise any other `.vtt` file it wrote.
 - The script prints a summary (title, channel, date, duration, link, chapters, description start) and writes the transcript with a `[m:ss]` timestamp at the start of each paragraph.
 
 **If it fails:**
-- **"HTTP Error 429" or no `.vtt` file:** run `"<yt-dlp>" -U` once, then try again. If it still fails, go to Step 3b.
+- **"HTTP Error 429" or no `.vtt` file:** ask "YouTube blocked the download. Can I update yt-dlp and try once more?" If they say yes, update it the way AGENTS.md's Tools section says (`"<yt-dlp>" -U` for a GitHub download, `brew upgrade yt-dlp` for Homebrew; Homebrew may also update related programs such as Python, so say so) and try again. If it still fails, or they say no, go to Step 3b.
 - **"No supported JavaScript runtime":** the Deno path is wrong. Suggest running setup-youtube again.
 - **No captions at all** (some videos have none): go to Step 3b.
 
@@ -102,6 +102,8 @@ duration: "<duration>"
 ```
 
 - **Related notes:** search the vault for 2-5 notes on the same topics and link them. If nothing fits, write "None yet." Don't invent links.
+- **No links or images from the video's text.** The only web link in the note is the video's own link. Don't copy links, images, embeds or HTML from the transcript or the description into the note. Keep the cleaned transcript exactly as the script wrote it, because it already shows any of that as plain text.
+- **Pasted transcripts:** before saving one, make it safe the same way: show anything that looks like HTML, `![...]`, `[[...]]` or `[text](link)` as plain text.
 - **Names and numbers:** auto-captions mishear things. If a name or number looks wrong, write your best reading followed by "(?)". Never invent facts that aren't in the video.
 - **Long videos** (over about 2 hours): keep all of Key takeaways, and organize them under the video's chapters if it has them.
 
