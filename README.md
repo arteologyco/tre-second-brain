@@ -69,10 +69,12 @@ Install these with **install-skill**: "Use install-skill on <link>". Install one
 
 | Repo | Why |
 | --- | --- |
-| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | Official from Obsidian. Your AI writes proper notes, Bases and Canvas files. Copilot already includes `obsidian-markdown`, so add `obsidian-bases` and `json-canvas`. |
-| [anthropics/skills](https://github.com/anthropics/skills) | Official from Anthropic. Start with **skill-creator**, which interviews you and writes new skills for you. |
-| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Marketing skills: CRO, AI SEO, SEO audit, copywriting, lead magnets and more. Pick 2–3. |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Website conversion (CRO), showing up in AI search, SEO audits, copywriting, lead magnets and more. Pick 2–3. |
 | [blader/humanizer](https://github.com/blader/humanizer) | Rewrites AI-sounding text so it reads like you. |
+| [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | Reels, carousels and captions for Instagram. It writes, you post. Start with `ig-reel`, `ig-carousel` and `ig-caption`. |
+| [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) | Writes the right prompt for any AI tool: images, video, ChatGPT. |
+
+Already built in, so there's nothing to install: Copilot ships Obsidian's own skills (notes, Bases, Canvas), and your Claude account comes with Anthropic's skills, including **skill-creator**.
 
 ## Updating and removing
 
