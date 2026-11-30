@@ -21,7 +21,9 @@ You "teach your AI a job once" by installing a skill, and from then on it does t
 1. Open a **new chat** in Copilot and paste this message:
 
 ```text
-Install the skills from https://github.com/arteologyco/tre-second-brain into my Copilot skills folder (the "skills" folder next to "copilot-conversations"). Download it as a zip into a temporary folder outside my vault, so git isn't needed. Before you install, tell me in plain words what each skill does and what it will install on my computer, then wait for my yes. Copy each skill's whole folder. Don't change any other files.
+Install the skills from this GitHub repo:
+https://github.com/arteologyco/tre-second-brain
+into my Copilot skills folder (the "skills" folder next to "copilot-conversations"). Download it as a zip into a temporary folder outside my vault, so git isn't needed. Before you install, tell me in plain words what each skill does and what it will install on my computer, then wait for my yes. Copy each skill's whole folder. Don't change any other files.
 ```
 
 2. Open **Settings → Copilot → Skills** and make sure the four new skills are switched on for **Claude**.
